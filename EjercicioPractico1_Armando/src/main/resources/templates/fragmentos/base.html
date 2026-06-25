@@ -7,11 +7,9 @@
     <title>GymFitness</title>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         body {
-            background-color: #0f0f0f;
+            background-color: #121212;
             color: #e0e0e0;
             font-family: 'Segoe UI', sans-serif;
             display: flex;
@@ -20,16 +18,14 @@
         }
 
         header {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            border-bottom: 3px solid #0f3460;
+            background: linear-gradient(135deg, #1b1b1b, #2c2c2c);
+            border-bottom: 4px solid #ff6600;
             padding: 18px 0;
         }
 
         header h1 {
-            background: linear-gradient(90deg, #e94560, #ff6b6b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 3px;
+            color: #ff6600;
+            letter-spacing: 4px;
         }
 
         .wrapper {
@@ -38,18 +34,16 @@
         }
 
         .sidebar {
-            width: 230px;
+            width: 220px;
             min-height: 100%;
-            background: linear-gradient(180deg, #1a1a2e, #16213e);
+            background: linear-gradient(180deg, #1b1b1b, #2c2c2c);
             padding-top: 20px;
             flex-shrink: 0;
         }
 
         .sidebar a {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #a0a0b8;
+            display: block;
+            color: #b0b0b0;
             padding: 14px 22px;
             text-decoration: none;
             font-size: 0.95rem;
@@ -58,13 +52,13 @@
         }
 
         .sidebar a:hover {
-            background-color: rgba(233, 69, 96, 0.15);
-            border-left: 3px solid #e94560;
+            background-color: rgba(255, 102, 0, 0.15);
+            border-left: 3px solid #ff6600;
             color: #fff;
         }
 
         .sidebar .sidebar-title {
-            color: #e94560;
+            color: #ff6600;
             font-size: 0.7rem;
             font-weight: 700;
             text-transform: uppercase;
@@ -78,19 +72,21 @@
         }
 
         footer {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            border-top: 3px solid #0f3460;
-            color: #a0a0b8;
+            background: linear-gradient(135deg, #1b1b1b, #2c2c2c);
+            border-top: 4px solid #ff6600;
+            color: #888;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #e94560, #ff6b6b);
-            border: none;
+            background-color: #ff6600;
+            border-color: #ff6600;
+            color: #fff;
             font-weight: 600;
         }
 
         .btn-primary:hover {
-            background: linear-gradient(135deg, #c73a52, #e94560);
+            background-color: #cc5200;
+            border-color: #cc5200;
         }
 
         .table {
@@ -98,14 +94,15 @@
         }
 
         .table-dark {
-            --bs-table-bg: #1a1a2e;
-            --bs-table-striped-bg: #16213e;
-            --bs-table-border-color: #0f3460;
+            --bs-table-bg: #1b1b1b;
+            --bs-table-striped-bg: #2c2c2c;
+            --bs-table-border-color: #444;
+            color: #e0e0e0;
         }
 
         .card {
-            background: linear-gradient(145deg, #1a1a2e, #16213e);
-            border: 1px solid #0f3460;
+            background: #1e1e1e;
+            border: 2px solid #333;
             color: #e0e0e0;
             border-radius: 12px;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -113,7 +110,8 @@
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.2);
+            box-shadow: 0 8px 25px rgba(255, 102, 0, 0.2);
+            border-color: #ff6600;
         }
 
         h2 {
@@ -121,35 +119,49 @@
         }
 
         .form-control, .form-select {
-            background-color: #1a1a2e !important;
+            background-color: #1e1e1e !important;
             color: #e0e0e0 !important;
-            border-color: #0f3460 !important;
+            border-color: #444 !important;
         }
 
         .form-control:focus, .form-select:focus {
-            border-color: #e94560 !important;
-            box-shadow: 0 0 0 0.2rem rgba(233, 69, 96, 0.25) !important;
+            border-color: #ff6600 !important;
+            box-shadow: 0 0 0 0.2rem rgba(255, 102, 0, 0.25) !important;
         }
 
         .form-label {
-            color: #a0a0b8;
-            font-weight: 500;
+            color: #ccc;
+            font-weight: 600;
         }
 
         .btn-warning {
-            background-color: #f0a500;
-            border-color: #f0a500;
+            background-color: #e6a817;
+            border-color: #e6a817;
             color: #000;
         }
 
+        .btn-warning:hover {
+            background-color: #c99212;
+            border-color: #c99212;
+        }
+
         .btn-danger {
-            background: linear-gradient(135deg, #c0392b, #e74c3c);
-            border: none;
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        .btn-danger:hover {
+            background-color: #96281b;
+            border-color: #96281b;
         }
 
         .btn-secondary {
-            background-color: #2c3e50;
-            border-color: #34495e;
+            background-color: #444;
+            border-color: #555;
+        }
+
+        .btn-outline-light:hover {
+            color: #ff6600;
         }
     </style>
 </head>
@@ -164,11 +176,11 @@
 
     <div class="sidebar">
         <div class="sidebar-title">Navegacion</div>
-        <a href="/"><i class="bi bi-house-door"></i> Inicio</a>
-        <a href="/categorias"><i class="bi bi-tags"></i> Categorias</a>
-        <a href="/servicios"><i class="bi bi-lightning"></i> Clases</a>
-        <a href="/reservas"><i class="bi bi-calendar-check"></i> Reservas</a>
-        <a href="/contacto"><i class="bi bi-envelope"></i> Contacto</a>
+        <a href="/">Inicio</a>
+        <a href="/categorias">Categorias</a>
+        <a href="/servicios">Clases</a>
+        <a href="/reservas">Reservas</a>
+        <a href="/contacto">Contacto</a>
     </div>
 
     <div class="main-content">

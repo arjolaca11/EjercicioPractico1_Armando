@@ -1,8 +1,4 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{fragmentos/base}">
@@ -10,12 +6,12 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 <body>
 <th:block layout:fragment="contenido">
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2 style="color:#e63946;">Categorias de Entrenamiento</h2>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Categorias de Entrenamiento</h2>
         <a href="/categorias/nueva" class="btn btn-primary">Nueva Categoria</a>
     </div>
 
-    <table class="table table-dark table-striped">
+    <table class="table table-dark table-striped table-hover">
         <thead>
             <tr>
                 <th>ID</th>
@@ -31,7 +27,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <a th:href="@{/categorias/editar/{id}(id=${cat.id})}"
                        class="btn btn-sm btn-warning">Editar</a>
                     <a th:href="@{/categorias/eliminar/{id}(id=${cat.id})}"
-                       class="btn btn-sm btn-danger"
+                       class="btn btn-sm btn-danger ms-1"
                        onclick="return confirm('Desea eliminar esta categoria?')">Eliminar</a>
                 </td>
             </tr>
