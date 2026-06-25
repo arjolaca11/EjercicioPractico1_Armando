@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragmentos/base}">
+<head><title>Clases</title></head>
+<body>
+<th:block layout:fragment="contenido">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 style="color:#e63946;">Clases de Entrenamiento</h2>
+        <a href="/servicios/nuevo" class="btn btn-primary">Nueva Clase</a>
+    </div>
+
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoria</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="srv : ${servicios}">
+                <td th:text="${srv.id}"></td>
+                <td th:text="${srv.nombre}"></td>
+                <td th:text="${srv.precio}"></td>
+                <td th:text="${srv.categoria.nombre}"></td>
+                <td>
+                    <a th:href="@{/servicios/editar/{id}(id=${srv.id})}"
+                       class="btn btn-sm btn-warning">Editar</a>
+                    <a th:href="@{/servicios/eliminar/{id}(id=${srv.id})}"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Desea eliminar esta clase?')">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</th:block>
+</body>
+</html>

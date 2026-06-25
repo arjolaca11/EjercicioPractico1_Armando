@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{fragmentos/base}">
+<head><title>Formulario Reserva</title></head>
+<body>
+<th:block layout:fragment="contenido">
+
+    <h2>
+        <i class="bi bi-calendar-plus" style="color:#e94560;"></i>
+        <span th:text="${reserva.id != null} ? 'Editar Reserva' : 'Nueva Reserva'"></span>
+    </h2>
+
+    <form th:action="@{/reservas/guardar}" th:object="${reserva}" method="post"
+          class="mt-3" style="max-width:600px;">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3">
+            <label class="form-label">Nombre del Cliente</label>
+            <input type="text" th:field="*{nombreCliente}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Fecha</label>
+            <input type="date" th:field="*{fecha}" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Clase</label>
+            <select th:field="*{servicio.id}" class="form-select">
+                <option value="">Seleccione una clase</option>
+                <option th:each="srv : ${servicios}"
+                        th:value="${srv.id}"
+                        th:text="${srv.nombre}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i> Guardar
+        </button>
+        <a href="/reservas" class="btn btn-secondary ms-2">
+            <i class="bi bi-x-circle"></i> Cancelar
+        </a>
+    </form>
+
+</th:block>
+</body>
+</html>
